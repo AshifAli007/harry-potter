@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# local working media — source clips, keyframes, raw stills (not shipped)
+_local/
+keyframes/
+references/
+
+# raw/intermediate render clips & previews (the site only needs the scrub encode)
+public/video/clip*.mp4
+public/video/preview*.mp4
+
+# tooling / OS noise
+.playwright-mcp/
+*.log
+.DS_Store
