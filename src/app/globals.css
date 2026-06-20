@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  /* Harry Potter "First Task" theme tokens */
+  --bg: #05060a;
+  --bg-2: #0b0d14;
+  --fg: #ece6d8; /* parchment */
+  --muted: #9a9486;
+  --gold: #d6b25c; /* enchanted gold */
+  --gold-glow: #e7c463;
+  --ember: #e2562a; /* dragon fire */
+  --house: #7a1f1f; /* deep Gryffindor red */
+  --line: rgba(214, 178, 92, 0.18);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+  --color-ember: var(--ember);
+  --color-house: var(--house);
+  --font-display: var(--font-cinzel);
+  --font-decorative: var(--font-cinzel-decorative);
+  --font-body: var(--font-garamond);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Harry Potter themed music toggle (bottom-right) */
+.music-btn {
+  color: var(--gold-glow);
+  background:
+    radial-gradient(circle at 50% 32%, #2c2009 0%, #130d04 72%),
+    #0b0904;
+  box-shadow:
+    0 0 0 2px rgba(214, 178, 92, 0.95),
+    0 0 0 5px rgba(110, 82, 28, 0.45),
+    inset 0 0 12px rgba(0, 0, 0, 0.8),
+    0 6px 24px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(214, 178, 92, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.4s ease, color 0.25s ease;
+}
+.music-btn::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(214, 178, 92, 0.35);
+  pointer-events: none;
+}
+.music-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  color: #f7e7af;
+  box-shadow:
+    0 0 0 2px rgba(232, 198, 106, 1),
+    0 0 0 5px rgba(140, 104, 36, 0.6),
+    inset 0 0 12px rgba(0, 0, 0, 0.8),
+    0 8px 28px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(232, 198, 106, 0.4);
+}
+.music-btn:focus-visible {
+  outline: 2px solid #f7e7af;
+  outline-offset: 4px;
+}
+.music-btn svg {
+  filter: drop-shadow(0 0 5px rgba(232, 198, 106, 0.55));
+}
+.music-btn.playing {
+  animation: aura 2.6s ease-in-out infinite;
+}
+@keyframes aura {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(214, 178, 92, 0.95),
+      0 0 0 5px rgba(110, 82, 28, 0.45),
+      inset 0 0 12px rgba(0, 0, 0, 0.8),
+      0 6px 24px rgba(0, 0, 0, 0.6),
+      0 0 18px rgba(214, 178, 92, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(236, 204, 120, 1),
+      0 0 0 5px rgba(140, 104, 36, 0.55),
+      inset 0 0 12px rgba(0, 0, 0, 0.8),
+      0 6px 24px rgba(0, 0, 0, 0.6),
+      0 0 36px rgba(236, 204, 120, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.playing {
+    animation: none;
+  }
+}
